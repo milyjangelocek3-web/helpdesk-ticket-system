@@ -14,13 +14,22 @@ namespace HelpdeskSystem
 
     class Program
     {
-        public static Ticket CreateTicket(List<Ticket> tickets, string title, string category, string priority)
+    public static Ticket CreateTicket(List<Ticket> tickets, string title, string category, string priority)
         {
+            int maxId = 0;
+            foreach (Ticket item in tickets)
+            {
+                if (item.Id > maxId)
+                {
+                    maxId = item.Id;
+                }
+            }
+
             Ticket ticket = new Ticket();
-            ticket.Id = tickets.Count + 1;
-            ticket.Title = title;
-            ticket.Category = category;
-            ticket.Priority = priority;
+            ticket.Id = maxId + 1;
+            ticket.Title = title.Trim();
+            ticket.Category = category.Trim().ToLower();
+            ticket.Priority = priority.Trim().ToLower();
             ticket.Status = "Open";
 
             tickets.Add(ticket);
