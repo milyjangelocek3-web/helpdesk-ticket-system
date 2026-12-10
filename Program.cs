@@ -14,6 +14,11 @@ namespace HelpdeskSystem
 
     class Program
     {
+        public static Ticket CreateTicket(List<Ticket> tickets, string title, string category, string priority)
+        {
+            return null;
+        }
+
         static void Main(string[] args)
         {
             List<Ticket> tickets = new List<Ticket>();
