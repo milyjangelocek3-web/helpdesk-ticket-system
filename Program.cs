@@ -14,18 +14,22 @@ namespace HelpdeskSystem
 
     class Program
     {
-   public static Ticket CreateTicket(List<Ticket> tickets, string title, string category, string priority)
+   // Создает новую заявку в системе поддержки, проверяет входные данные
+        // и добавляет объект Ticket в список со статусом "Open".
+        public static Ticket CreateTicket(List<Ticket> tickets, string title, string category, string priority)
         {
             if (tickets == null)
             {
                 throw new ArgumentNullException("tickets", "Список заявок не создан.");
             }
 
+            // Проверяем, что текст проблемы не пустой
             if (title == null || title.Trim() == "")
             {
                 throw new ArgumentException("Описание заявки не может быть пустым.", "title");
             }
 
+            // Проверяем и нормализуем категорию заявки
             string cleanCategory = "";
             if (category != null)
             {
@@ -36,6 +40,7 @@ namespace HelpdeskSystem
                 throw new ArgumentException("Не указана категория обращения.", "category");
             }
 
+            // Проверяем допустимое значение приоритета
             string cleanPriority = "";
             if (priority != null)
             {
@@ -46,6 +51,7 @@ namespace HelpdeskSystem
                 throw new ArgumentException("Приоритет должен быть: low, medium или high.", "priority");
             }
 
+            // Находим максимальный Id среди существующих заявок для генерации нового номера
             int maxId = 0;
             foreach (Ticket item in tickets)
             {
