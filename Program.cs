@@ -16,7 +16,15 @@ namespace HelpdeskSystem
     {
         public static Ticket CreateTicket(List<Ticket> tickets, string title, string category, string priority)
         {
-            return null;
+            Ticket ticket = new Ticket();
+            ticket.Id = tickets.Count + 1;
+            ticket.Title = title;
+            ticket.Category = category;
+            ticket.Priority = priority;
+            ticket.Status = "Open";
+
+            tickets.Add(ticket);
+            return ticket;
         }
 
         static void Main(string[] args)
